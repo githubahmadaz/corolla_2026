@@ -1,0 +1,77 @@
+<html>
+  <head>
+    <title>GR Corolla 2026</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/download.css" />
+  </head>
+
+  <body>
+    <div class="container main-background">
+      <div class="row main-row">
+        <div class="col-12 title-body">
+          <a href="../index.html">
+            <i class="arrow left back-button"></i>
+          </a>
+          <div class="title-text">Spesifikasi kendaraan</div>
+          <a href="../search.html">
+            <img src="../assets/img/search.png" class="search-button" />
+          </a>
+        </div>
+        <div class="col-12 container-page-wrapper">
+          <div class="row d-flex content-page-wrapper">
+            <div class="col-12 page-wrapper">
+              <ul class="list-group" id="modulesWrapper"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      data-file="BAB8-Spesifikasi-kendaraan.pdf"
+      data-link="/ch8/index.html"
+      data-name="BAB 8 - Spesifikasi kendaraan.pdf"
+      class="btn-download-pdf"
+    >
+      <img class="icon-download" src="../assets/img/download.png" />
+      <div class="download-title">Download Konten</div>
+    </div>
+  </body>
+  <script src="../assets/js/jquery.min.js"></script>
+  <script src="../assets/js/popper.min.js"></script>
+  <script src="../assets/js/bootstrap.min.js"></script>
+  <script src="../assets/js/page.js"></script>
+  <script src="../assets/js/download.js"></script>
+  <script>
+    var listmodules = [
+      {
+        name: "Spesifikasi",
+        url: "ch8-1.html",
+      },
+      {
+        name: "Kustomisasi",
+        url: "ch8-2.html",
+      },
+      {
+        name: "Inisialisasi",
+        url: "ch8-3.html",
+      },
+      {
+        name: "Informasi perangkat lunak bebas/sumber terbuka",
+        url: "ch8-4.html",
+      },
+    ];
+
+    var modulesWrapper = document.getElementById("modulesWrapper");
+    for (lm of listmodules) {
+      modulesWrapper.innerHTML +=
+        '<a href="' +
+        lm.url +
+        '"><li class="list-modules" >' +
+        lm.name +
+        "</li></a>";
+    }
+  </script>
+</html>

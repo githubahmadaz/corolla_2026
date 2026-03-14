@@ -1,0 +1,79 @@
+<html>
+  <head>
+    <title>GR Corolla 2026</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/download.css" />
+  </head>
+
+  <body>
+    <div class="container main-background">
+      <div class="row main-row">
+        <div class="col-12 title-body">
+          <a href="../index.html">
+            <i class="arrow left back-button"></i>
+          </a>
+          <div class="title-text">Troubleshooting</div>
+        </div>
+        <div class="col-12 container-page-wrapper">
+          <div class="row d-flex content-page-wrapper">
+            <div class="col-12 page-wrapper">
+              <ul
+                class="list-group"
+                id="list-modules-area"
+                style="padding-bottom: 60px"
+              ></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="wrapperModule" class="wrapModule"></div>
+  </body>
+  <script src="../assets/js/jquery.min.js"></script>
+  <script src="../assets/js/popper.min.js"></script>
+  <script src="../assets/js/bootstrap.min.js"></script>
+  <script src="../assets/js/page.js"></script>
+  <script src="../assets/js/download.js"></script>
+  <script>
+    var listModules = [
+      {
+        name: "Apa yang dilakukan bila... ",
+        url: "troubleshooting.html",
+      },
+      {
+        name: "Ketika telah terjadi masalah",
+        url: "ketika_telah_terjadi_masalah.html",
+      },
+      {
+        name: "Informasi yang dibutuhkan untuk stasiun pengisian bahan bakar",
+        url: "spbu.html",
+      },
+    ];
+
+    var listModulesArea = document.getElementById("list-modules-area");
+    for (lm of listModules) {
+      if (
+        lm.url == "troubleshooting.html" ||
+        lm.url == "ketika_telah_terjadi_masalah.html"
+      ) {
+        listModulesArea.innerHTML +=
+          "<a onclick=\"loadHtml('contents/" +
+          lm.url +
+          '\')"><li class="list-modules" >' +
+          lm.name +
+          "</li></a>";
+      } else {
+        listModulesArea.innerHTML +=
+          '<a href="contents/' +
+          lm.url +
+          '"><li class="list-modules" >' +
+          lm.name +
+          "</li></a>";
+      }
+    }
+  </script>
+</html>

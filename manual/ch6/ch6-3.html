@@ -1,0 +1,97 @@
+<html>
+  <head>
+    <title>GR Corolla 2026</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+
+  <body>
+    <div class="container main-background">
+      <div class="row main-row">
+        <div class="col-12 title-body">
+          <a href="javascript:goBackLink()">
+            <i class="arrow left back-button"></i>
+          </a>
+          <div class="title-text">Perawatan yang dapat dilakukan sendiri</div>
+        </div>
+        <div class="col-12 container-page-wrapper">
+          <div class="row d-flex content-page-wrapper">
+            <div class="col-12 page-wrapper">
+              <ul class="list-group" id="list-modules-area"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="wrapperModule" class="wrapModule"></div>
+  </body>
+  <script src="../assets/js/jquery.min.js"></script>
+  <script src="../assets/js/popper.min.js"></script>
+  <script src="../assets/js/bootstrap.min.js"></script>
+  <script src="../assets/js/page.js"></script>
+  <script>
+    var listModules = [
+      {
+        name: "Peringatan tentang servis yang dapat Anda lakukan sendiri",
+        url: "servis_mandiri.html",
+      },
+      {
+        name: "Kap",
+        url: "kap.html",
+      },
+      {
+        name: "Penempatan dongkrak lantai",
+        url: "dongkrak_lantai.html",
+      },
+      {
+        name: "Kompartemen mesin",
+        url: "kompartemen_mesin.html",
+      },
+      {
+        name: "Baterai",
+        url: "baterai.html",
+      },
+      {
+        name: "Ban",
+        url: "ban.html",
+      },
+      {
+        name: "Tekanan pemompaan ban",
+        url: "pompa_ban.html",
+      },
+      {
+        name: "Pelek",
+        url: "pelek.html",
+      },
+      {
+        name: "Saringan air conditioner",
+        url: "filter_ac.html",
+      },
+      {
+        name: "Baterai kunci elektronik",
+        url: "baterai_kunci.html",
+      },
+      {
+        name: "Memeriksa dan mengganti sekring",
+        url: "ganti_sekring.html",
+      },
+      {
+        name: "Bohlam lampu",
+        url: "bohlam_lampu.html",
+      },
+    ];
+
+    var listModulesArea = document.getElementById("list-modules-area");
+    for (lm of listModules) {
+      listModulesArea.innerHTML +=
+        "<a onclick=\"loadHtml('ch6-3/" +
+        lm.url +
+        '\')"><li class="list-modules" >' +
+        lm.name +
+        "</li></a>";
+    }
+  </script>
+</html>

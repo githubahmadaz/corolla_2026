@@ -1,0 +1,53 @@
+<html>
+  <head>
+    <title>GR Corolla 2026</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+
+  <body>
+    <div class="container main-background">
+      <div class="row main-row">
+        <div class="col-12 title-body">
+          <a href="javascript:goBackLink()">
+            <i class="arrow left back-button"></i>
+          </a>
+          <div class="title-text">Pengaturan Favorit</div>
+        </div>
+        <div class="col-12 container-page-wrapper">
+          <div class="row d-flex content-page-wrapper">
+            <div class="col-12 page-wrapper">
+              <ul class="list-group" id="list-modules-area"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="wrapperModule" class="wrapModule"></div>
+  </body>
+  <script src="../assets/js/jquery.min.js"></script>
+  <script src="../assets/js/popper.min.js"></script>
+  <script src="../assets/js/bootstrap.min.js"></script>
+  <script src="../assets/js/page.js"></script>
+  <script>
+    var listModules = [
+      {
+        name: "My Settings",
+        url: "my_settings.html",
+      },
+    ];
+
+    var listModulesArea = document.getElementById("list-modules-area");
+    for (lm of listModules) {
+      listModulesArea.innerHTML +=
+        "<a onclick=\"loadHtml('ch3-6/" +
+        lm.url +
+        '\')"><li class="list-modules" >' +
+        lm.name +
+        "</li></a>";
+    }
+  </script>
+</html>

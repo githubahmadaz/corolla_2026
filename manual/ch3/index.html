@@ -1,0 +1,85 @@
+<html>
+  <head>
+    <title>GR Corolla 2026</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/download.css" />
+  </head>
+
+  <body>
+    <div class="container main-background">
+      <div class="row main-row">
+        <div class="col-12 title-body">
+          <a href="../index.html">
+            <i class="arrow left back-button"></i>
+          </a>
+          <div class="title-text">Sebelum mengemudi</div>
+          <a href="../search.html">
+            <img src="../assets/img/search.png" class="search-button" />
+          </a>
+        </div>
+        <div class="col-12 container-page-wrapper">
+          <div class="row d-flex content-page-wrapper">
+            <div class="col-12 page-wrapper">
+              <ul class="list-group" id="modulesWrapper"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      data-file="BAB3-Sebelum-mengemudi.pdf"
+      data-link="/ch3/index.html"
+      data-name="BAB 3 - Sebelum mengemudi.pdf"
+      class="btn-download-pdf"
+    >
+      <img class="icon-download" src="../assets/img/download.png" />
+      <div class="download-title">Download Konten</div>
+    </div>
+  </body>
+  <script src="../assets/js/jquery.min.js"></script>
+  <script src="../assets/js/popper.min.js"></script>
+  <script src="../assets/js/bootstrap.min.js"></script>
+  <script src="../assets/js/page.js"></script>
+  <script src="../assets/js/download.js"></script>
+  <script>
+    var listmodules = [
+      {
+        name: "Informasi kunci",
+        url: "ch3-1.html",
+      },
+      {
+        name: "Membuka, menutup dan mengunci pintu",
+        url: "ch3-2.html",
+      },
+      {
+        name: "Menyetel tempat duduk",
+        url: "ch3-3.html",
+      },
+      {
+        name: "Menyetel roda kemudi dan kaca spion",
+        url: "ch3-4.html",
+      },
+      {
+        name: "Membuka dan menutup jendela",
+        url: "ch3-5.html",
+      },
+      {
+        name: "Pengaturan Favorit",
+        url: "ch3-6.html",
+      },
+    ];
+
+    var modulesWrapper = document.getElementById("modulesWrapper");
+    for (lm of listmodules) {
+      modulesWrapper.innerHTML +=
+        '<a href="' +
+        lm.url +
+        '"><li class="list-modules" >' +
+        lm.name +
+        "</li></a>";
+    }
+  </script>
+</html>

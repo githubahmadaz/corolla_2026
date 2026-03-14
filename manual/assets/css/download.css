@@ -1,0 +1,26 @@
+.btn-download-pdf {
+  position: fixed !important;
+  bottom: 20px !important;
+  width: 200px;
+  left: 50%;
+  margin-left: -100px;
+  text-decoration: none !important;
+  padding-top: 10px;
+  padding-bottom: 8px;
+  border-radius: 50px !important;
+  background-color: #cd0718 !important;
+  border-color: #cd0718 !important;
+  text-align: center;
+}
+.download-title {
+  display: inline;
+  font-size: 15px;
+  color: #ffffff !important;
+}
+
+.icon-download {
+  width: 16px;
+  height: 16px;
+  margin-top: -4px;
+  margin-right: 5px;
+}

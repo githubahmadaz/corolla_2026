@@ -1,0 +1,86 @@
+<html>
+  <head>
+    <title>GR Corolla 2026</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+
+  <body>
+    <div class="container main-background">
+      <div class="row main-row">
+        <div class="col-12 title-body">
+          <div class="title-text">Pedoman Pemilik</div>
+          <a href="search.html">
+            <img src="assets/img/search.png" class="search-button" />
+          </a>
+        </div>
+        <div class="col-12 container-page-wrapper">
+          <div class="row d-flex content-page-wrapper">
+            <div class="col-12 page-wrapper">
+              <ul class="list-group" id="modulesWrapper"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/popper.min.js"></script>
+  <script src="assets/js/bootstrap.min.js"></script>
+  <script>
+    var listmodules = [
+      {
+        name: "Pendahuluan",
+        url: "pendahuluan",
+      },
+      {
+        name: "BAB 1 - Informasi Ssi",
+        url: "ch1",
+      },
+      {
+        name: "BAB 2 - Panel Instrumen",
+        url: "ch2",
+      },
+      {
+        name: "BAB 3 - Sebelum mengemudi",
+        url: "ch3",
+      },
+      {
+        name: "BAB 4 - Mengemudi",
+        url: "ch4",
+      },
+      {
+        name: "BAB 5 - Fitur interior",
+        url: "ch5",
+      },
+      {
+        name: "BAB 6 - Perawatan dan perlindungan",
+        url: "ch6",
+      },
+      {
+        name: "BAB 7 - Bila muncul gangguan",
+        url: "ch7",
+      },
+      {
+        name: "BAB 8 - Spesifikasi kendaraan",
+        url: "ch8",
+      },
+      {
+        name: "Troubleshooting",
+        url: "troubleshooting",
+      },
+    ];
+
+    var modulesWrapper = document.getElementById("modulesWrapper");
+    for (lm of listmodules) {
+      modulesWrapper.innerHTML +=
+        '<a href="' +
+        lm.url +
+        '/index.html"><li class="list-modules" >' +
+        lm.name +
+        "</li></a>";
+    }
+  </script>
+</html>

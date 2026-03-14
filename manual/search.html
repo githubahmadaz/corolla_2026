@@ -1,0 +1,635 @@
+<html>
+  <head>
+    <title>GR Corolla 2026</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/search.css" />
+  </head>
+
+  <body>
+    <div class="container main-background">
+      <div class="row main-row">
+        <div class="col-12 title-body">
+          <a href="javascript:goBack()">
+            <i class="arrow left back-button"></i>
+          </a>
+          <div class="title-text" style="margin-left: 20px">
+            <input
+              type="search"
+              class="search-field"
+              placeholder="Cari panduan..."
+              onchange="search(this.value)"
+            />
+          </div>
+        </div>
+        <div class="col-12 container-page-wrapper">
+          <div class="row d-flex content-page-wrapper">
+            <div class="col-12 page-wrapper">
+              <ul class="list-group" id="list-modules-area"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="wrapperModule" class="wrapModule"></div>
+
+    <div class="loading">
+      <span class="text-loading"><em>Sedang melakukan pencarian...</em></span>
+    </div>
+  </body>
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/popper.min.js"></script>
+  <script src="assets/js/bootstrap.min.js"></script>
+  <script src="assets/js/history.js"></script>
+  <script src="assets/js/page.js"></script>
+  <script src="assets/js/search.js"></script>
+  <script>
+    history.pushState(null, document.title, location.href);
+    window.addEventListener("popstate", function (event) {
+      goBack();
+    });
+
+    var listmodules = [
+      {
+        ch: "Pendahuluan",
+        name: "Informasi untuk Anda",
+        url: "pendahuluan/contents/informasi_untuk_anda.html",
+      },
+      {
+        ch: "Pendahuluan",
+        name: "Membaca pedoman pemilik ini",
+        url: "pendahuluan/contents/membaca_pedoman_pemilik.html",
+      },
+      {
+        ch: "Pendahuluan",
+        name: "Eksterior",
+        url: "pendahuluan/contents/eksterior.html",
+      },
+      {
+        ch: "Pendahuluan",
+        name: "Panel instrumen",
+        url: "pendahuluan/contents/instrumen.html",
+      },
+      {
+        ch: "Pendahuluan",
+        name: "Switch-switch",
+        url: "pendahuluan/contents/switch.html",
+      },
+      {
+        ch: "Pendahuluan",
+        name: "Switch-switch pada roda kemudi",
+        url: "pendahuluan/contents/switch_roda_kemudi.html",
+      },
+      {
+        ch: "Pendahuluan",
+        name: "Interior",
+        url: "pendahuluan/contents/interior.html",
+      },
+      {
+        ch: "BAB 1 | Untuk penggunaan yang aman",
+        name: "Sebelum mengemudi",
+        url: "ch1/ch1-1/sebelum_mengemudi.html",
+      },
+      {
+        ch: "BAB 1 | Untuk penggunaan yang aman",
+        name: "Untuk berkendara yang aman",
+        url: "ch1/ch1-1/berkendara_aman.html",
+      },
+      {
+        ch: "BAB 1 | Untuk penggunaan yang aman",
+        name: "Sabuk keselamatan",
+        url: "ch1/ch1-1/sabuk_keselamatan.html",
+      },
+      {
+        ch: "BAB 1 | Untuk penggunaan yang aman",
+        name: "SRS airbag",
+        url: "ch1/ch1-1/srs_airbag.html",
+      },
+      {
+        ch: "BAB 1 | Untuk penggunaan yang aman",
+        name: "Langkah pencegahan untuk gas buang",
+        url: "ch1/ch1-1/gas_buang.html",
+      },
+      {
+        ch: "BAB 1 | Keselamatan anak",
+        name: "Bila terdapat anak-anak di kendaraan",
+        url: "ch1/ch1-2/terdapat_anak.html",
+      },
+      {
+        ch: "BAB 1 | Keselamatan anak",
+        name: "Sistem perlindungan anak",
+        url: "ch1/ch1-2/perlindungan_anak.html",
+      },
+      {
+        ch: "BAB 1 | Sistem anti pencurian",
+        name: "Sistem engine immobilizer",
+        url: "ch1/ch1-4/sistem_immobilizer.html",
+      },
+      {
+        ch: "BAB 1 | Sistem anti pencurian",
+        name: "Alarm",
+        url: "ch1/ch1-4/alarm.html",
+      },
+      {
+        ch: "BAB 2 | Informasi dan indikator status kendaraan",
+        name: "Lampu dan indikator peringatan",
+        url: "ch2/ch2-1/lampu_indikator.html",
+      },
+      {
+        ch: "BAB 2 | Informasi dan indikator status kendaraan",
+        name: "Pengukur dan meter",
+        url: "ch2/ch2-1/pengukur_meter.html",
+      },
+      {
+        ch: "BAB 2 | Informasi dan indikator status kendaraan",
+        name: "Multi-information display",
+        url: "ch2/ch2-1/mid.html",
+      },
+      {
+        ch: "BAB 2 | Informasi dan indikator status kendaraan",
+        name: "Head-up display",
+        url: "ch2/ch2-1/hud.html",
+      },
+      {
+        ch: "BAB 2 | Informasi dan indikator status kendaraan",
+        name: "Informasi konsumsi bahan bakar",
+        url: "ch2/ch2-1/info_konsumsi_bbm.html",
+      },
+      {
+        ch: "BAB 3 | Informasi kunci",
+        name: "Kunci-kunci",
+        url: "ch3/ch3-1/kunci_kunci.html",
+      },
+      {
+        ch: "BAB 3 | Membuka, menutup dan mengunci pintu",
+        name: "Pintu-pintu samping",
+        url: "ch3/ch3-2/pintu_pintu.html",
+      },
+      {
+        ch: "BAB 3 | Membuka, menutup dan mengunci pintu",
+        name: "Pintu belakang",
+        url: "ch3/ch3-2/pintu_belakang.html",
+      },
+      {
+        ch: "BAB 3 | Membuka, menutup dan mengunci pintu",
+        name: "Sistem smart entry & start",
+        url: "ch3/ch3-2/smart_entry.html",
+      },
+      {
+        ch: "BAB 3 | Menyetel tempat duduk",
+        name: "Tempat duduk depan",
+        url: "ch3/ch3-3/kursi_depan.html",
+      },
+      {
+        ch: "BAB 3 | Menyetel tempat duduk",
+        name: "Tempat duduk belakang",
+        url: "ch3/ch3-3/kursi_belakang.html",
+      },
+      {
+        ch: "BAB 3 | Menyetel tempat duduk",
+        name: "Sandaran kepala",
+        url: "ch3/ch3-3/sandaran_kepala.html",
+      },
+      {
+        ch: "BAB 3 | Menyetel roda kemudi dan kaca spion",
+        name: "Roda kemudi",
+        url: "ch3/ch3-4/roda_kemudi.html",
+      },
+      {
+        ch: "BAB 3 | Menyetel roda kemudi dan kaca spion",
+        name: "Kaca spion dalam",
+        url: "ch3/ch3-4/spion_dalam.html",
+      },
+      {
+        ch: "BAB 3 | Menyetel roda kemudi dan kaca spion",
+        name: "Kaca spion luar",
+        url: "ch3/ch3-4/spion_luar.html",
+      },
+      {
+        ch: "BAB 3 | Membuka dan menutup jendela",
+        name: "Power window",
+        url: "ch3/ch3-5/power_window.html",
+      },
+      {
+        ch: "BAB 3 | Pengaturan Favorit",
+        name: "My Settings",
+        url: "ch3/ch3-6/my_settings.html",
+      },
+      {
+        ch: "BAB 4 | Sebelum mengemudi",
+        name: "Mengendarai kendaraan",
+        url: "ch4/ch4-1/mengendarai_kendaraan.html",
+      },
+      {
+        ch: "BAB 4 | Sebelum mengemudi",
+        name: "Barang dan muatan",
+        url: "ch4/ch4-1/barang_muatan.html",
+      },
+      {
+        ch: "BAB 4 | Sebelum mengemudi",
+        name: "Menarik trailer",
+        url: "ch4/ch4-1/menarik_trailer.html",
+      },
+      {
+        ch: "BAB 4 | Prosedur mengemudi",
+        name: "Engine switch",
+        url: "ch4/ch4-2/engine_switch.html",
+      },
+      {
+        ch: "BAB 4 | Prosedur mengemudi",
+        name: "Transmisi otomatis",
+        url: "ch4/ch4-2/transmisi_otomatis.html",
+      },
+      {
+        ch: "BAB 4 | Prosedur mengemudi",
+        name: "Transmisi manual",
+        url: "ch4/ch4-2/transmisi_manual.html",
+      },
+      {
+        ch: "BAB 4 | Prosedur mengemudi",
+        name: "Tuas lampu tanda belok",
+        url: "ch4/ch4-2/tuas_sein.html",
+      },
+      {
+        ch: "BAB 4 | Prosedur mengemudi",
+        name: "Rem parkir",
+        url: "ch4/ch4-2/rem_parkir.html",
+      },
+      {
+        ch: "BAB 4 | Mengoperasikan lampu dan wiper",
+        name: "ASC (Active Sound Control)",
+        url: "ch4/ch4-3/asc.html",
+      },
+      {
+        ch: "BAB 4 | Mengoperasikan lampu dan wiper",
+        name: "Switch lampu depan",
+        url: "ch4/ch4-3/lampu_depan.html",
+      },
+      {
+        ch: "BAB 4 | Mengoperasikan lampu dan wiper",
+        name: "AHB (Automatic High Beam)",
+        url: "ch4/ch4-3/ahb.html",
+      },
+      {
+        ch: "BAB 4 | Mengoperasikan lampu dan wiper",
+        name: "Switch lampu kabut belakang",
+        url: "ch4/ch4-3/kabut_belakang.html",
+      },
+      {
+        ch: "BAB 4 | Mengoperasikan lampu dan wiper",
+        name: "Wiper dan washer kaca depan",
+        url: "ch4/ch4-3/wiper_depan.html",
+      },
+      {
+        ch: "BAB 4 | Mengoperasikan lampu dan wiper",
+        name: "Wiper dan washer kaca belakang",
+        url: "ch4/ch4-3/wiper_belakang.html",
+      },
+      {
+        ch: "BAB 4 | Mengisi bahan bakar",
+        name: "Membuka tutup tangki bahan bakar",
+        url: "ch4/ch4-4/tutup_tangki.html",
+      },
+      {
+        ch: "BAB 4 | Menggunakan sistem pendukung mengemudi",
+        name: "Toyota Safety Sense",
+        url: "ch4/ch4-5/tss.html",
+      },
+      {
+        ch: "BAB 4 | Menggunakan sistem pendukung mengemudi",
+        name: "PCS (Pre-Collision System)",
+        url: "ch4/ch4-5/pcs.html",
+      },
+      {
+        ch: "BAB 4 | Menggunakan sistem pendukung mengemudi",
+        name: "LTA (Lane Tracing Assist)",
+        url: "ch4/ch4-5/lta.html",
+      },
+      {
+        ch: "BAB 4 | Menggunakan sistem pendukung mengemudi",
+        name: "LDA (Lane Departure Alert)",
+        url: "ch4/ch4-5/lda.html",
+      },
+      {
+        ch: "BAB 4 | Menggunakan sistem pendukung mengemudi",
+        name: "Dynamic radar cruise control (kendaraan tanpa penahan rem)",
+        url: "ch4/ch4-5/drcc_tanpa_rem.html",
+      },
+      {
+        ch: "BAB 4 | Menggunakan sistem pendukung mengemudi",
+        name: "Dynamic radar cruise control",
+        url: "ch4/ch4-5/drcc.html",
+      },
+      {
+        ch: "BAB 4 | Menggunakan sistem pendukung mengemudi",
+        name: "Cruise control",
+        url: "ch4/ch4-5/cruise_control.html",
+      },
+      {
+        ch: "BAB 4 | Menggunakan sistem pendukung mengemudi",
+        name: "BSM (Blind Spot Monitor)",
+        url: "ch4/ch4-5/bsm.html",
+      },
+      {
+        ch: "BAB 4 | Menggunakan sistem pendukung mengemudi",
+        name: "Toyota parking assist-sensor",
+        url: "ch4/ch4-5/parking_sensor.html",
+      },
+      {
+        ch: "BAB 4 | Menggunakan sistem pendukung mengemudi",
+        name: "Fungsi RCTA (Rear Cross Traffic Alert)",
+        url: "ch4/ch4-5/rcta.html",
+      },
+      {
+        ch: "BAB 4 | Menggunakan sistem pendukung mengemudi",
+        name: "PKSB (Parking Support Brake)",
+        url: "ch4/ch4-5/pksb.html",
+      },
+      {
+        ch: "BAB 4 | Menggunakan sistem pendukung mengemudi",
+        name: "Fungsi Parking Support Brake (benda statis depan dan belakang kendaraan/ benda statis di sekitar kendaraan)",
+        url: "ch4/ch4-5/pksb_benda_statis.html",
+      },
+      {
+        ch: "BAB 4 | Menggunakan sistem pendukung mengemudi",
+        name: "Fungsi Parking Support Brake (kendaraan bergerak di belakang kendaraan)",
+        url: "ch4/ch4-5/pksb_bergerak.html",
+      },
+      {
+        ch: "BAB 4 | Menggunakan sistem pendukung mengemudi",
+        name: "Safe Exit Assist",
+        url: "ch4/ch4-5/safe_exit.html",
+      },
+      {
+        ch: "BAB 4 | Menggunakan sistem pendukung mengemudi",
+        name: "Switch pemilih mode mengemudi",
+        url: "ch4/ch4-5/mode_mengemudi.html",
+      },
+      {
+        ch: "BAB 4 | Menggunakan sistem pendukung mengemudi",
+        name: "Kontrol launch",
+        url: "ch4/ch4-5/kontrol_launch.html",
+      },
+      {
+        ch: "BAB 4 | Menggunakan sistem pendukung mengemudi",
+        name: "Switch pemilih mode AWD/4WD",
+        url: "ch4/ch4-5/mode_awd.html",
+      },
+      {
+        ch: "BAB 4 | Menggunakan sistem pendukung mengemudi",
+        name: "Sistem bantu mengemudi",
+        url: "ch4/ch4-5/bantu_mengemudi.html",
+      },
+      {
+        ch: "BAB 4 | Tips mengemudi",
+        name: "Tips mengemudi yang ramah lingkungan (Eco-friendly)",
+        url: "ch4/ch4-6/eco_friendly.html",
+      },
+      {
+        ch: "BAB 5 | Menggunakan sistem air conditioner dan defogger",
+        name: "Sistem air conditioner otomatis",
+        url: "ch5/ch5-1/ac_otomatis.html",
+      },
+      {
+        ch: "BAB 5 | Menggunakan lampu interior",
+        name: "Daftar lampu interior",
+        url: "ch5/ch5-2/lampu_interior.html",
+      },
+      {
+        ch: "BAB 5 | Menggunakan fitur penyimpanan",
+        name: "Daftar fitur penyimpanan",
+        url: "ch5/ch5-3/fitur_simpan.html",
+      },
+      {
+        ch: "BAB 5 | Menggunakan fitur penyimpanan",
+        name: "Fitur kompartemen bagasi",
+        url: "ch5/ch5-3/bagasi.html",
+      },
+      {
+        ch: "BAB 5 | Fitur interior lain",
+        name: "Fitur interior lainnya",
+        url: "ch5/ch5-4/interior_lain.html",
+      },
+      {
+        ch: "BAB 6 | Perawatan dan perlindungan",
+        name: "Membersihkan dan melindungi eksterior kendaraan",
+        url: "ch6/ch6-1/bersih_eksterior.html",
+      },
+      {
+        ch: "BAB 6 | Perawatan dan perlindungan",
+        name: "Membersihkan dan melindungi interior kendaraan",
+        url: "ch6/ch6-1/bersih_interior.html",
+      },
+      {
+        ch: "BAB 6 | Perawatan",
+        name: "Persyaratan perawatan",
+        url: "ch6/ch6-2/syarat_rawat.html",
+      },
+      {
+        ch: "BAB 6 | Perawatan",
+        name: "Jadwal perawatan berkala",
+        url: "ch6/ch6-2/jadwal_rawat.html",
+      },
+      {
+        ch: "BAB 6 | Perawatan yang dapat Anda lakukan sendiri",
+        name: "Peringatan tentang servis yang dapat Anda lakukan sendiri",
+        url: "ch6/ch6-3/servis_mandiri.html",
+      },
+      {
+        ch: "BAB 6 | Perawatan yang dapat Anda lakukan sendiri",
+        name: "Kap",
+        url: "ch6/ch6-3/kap.html",
+      },
+      {
+        ch: "BAB 6 | Perawatan yang dapat dilakukan sendiri",
+        name: "Penempatan dongkrak lantai",
+        url: "ch6/ch6-3/dongkrak_lantai.html",
+      },
+      {
+        ch: "BAB 6 | Perawatan yang dapat Anda lakukan sendiri",
+        name: "Kompartemen mesin",
+        url: "ch6/ch6-3/kompartemen_mesin.html",
+      },
+      {
+        ch: "BAB 6 | Perawatan yang dapat Anda lakukan sendiri",
+        name: "Baterai",
+        url: "ch6/ch6-3/baterai.html",
+      },
+      {
+        ch: "BAB 6 | Perawatan yang dapat Anda lakukan sendiri",
+        name: "Ban",
+        url: "ch6/ch6-3/ban.html",
+      },
+      {
+        ch: "BAB 6 | Perawatan yang dapat Anda lakukan sendiri",
+        name: "Tekanan pemompaan ban",
+        url: "ch6/ch6-3/pompa_ban.html",
+      },
+      {
+        ch: "BAB 6 | Perawatan yang dapat Anda lakukan sendiri",
+        name: "Pelek",
+        url: "ch6/ch6-3/pelek.html",
+      },
+      {
+        ch: "BAB 6 | Perawatan yang dapat Anda lakukan sendiri",
+        name: "Saringan air conditioner",
+        url: "ch6/ch6-3/filter_ac.html",
+      },
+      {
+        ch: "BAB 6 | Perawatan yang dapat Anda lakukan sendiri",
+        name: "Baterai kunci elektronik",
+        url: "ch6/ch6-3/baterai_kunci.html",
+      },
+      {
+        ch: "BAB 6 | Perawatan yang dapat Anda lakukan sendiri",
+        name: "Memeriksa dan mengganti sekring",
+        url: "ch6/ch6-3/ganti_sekring.html",
+      },
+      {
+        ch: "BAB 6 | Perawatan yang dapat Anda lakukan sendiri",
+        name: "Bohlam lampu",
+        url: "ch6/ch6-3/bohlam_lampu.html",
+      },
+      {
+        ch: "BAB 7 | Informasi penting",
+        name: "Flasher darurat",
+        url: "ch7/ch7-1/flasher_darurat.html",
+      },
+      {
+        ch: "BAB 7 | Informasi penting",
+        name: "Bila kendaraan Anda harus dihentikan dalam keadaan darurat",
+        url: "ch7/ch7-1/darurat_berhenti.html",
+      },
+      {
+        ch: "BAB 7 | Informasi penting",
+        name: "Jika kendaraan terendam atau di jalan yang tergenang air",
+        url: "ch7/ch7-1/kendaraan_terendam.html",
+      },
+      {
+        ch: "BAB 7 | Langkah yang diambil dalam keadaan darurat",
+        name: "Jika kendaraan Anda perlu diderek",
+        url: "ch7/ch7-2/derek.html",
+      },
+      {
+        ch: "BAB 7 | Langkah yang diambil dalam keadaan darurat",
+        name: "Bila Anda merasa ada sesuatu yang salah",
+        url: "ch7/ch7-2/salah_gejala.html",
+      },
+      {
+        ch: "BAB 7 | Langkah yang diambil dalam keadaan darurat",
+        name: "Sistem penghenti pompa bahan bakar",
+        url: "ch7/ch7-2/pompa_bbm.html",
+      },
+      {
+        ch: "BAB 7 | Langkah yang diambil dalam keadaan darurat",
+        name: "Bila lampu peringatan menyala atau buzzer peringatan berbunyi",
+        url: "ch7/ch7-2/lampu_buzzer.html",
+      },
+      {
+        ch: "BAB 7 | Langkah yang diambil dalam keadaan darurat",
+        name: "Bila pesan peringatan ditampilkan",
+        url: "ch7/ch7-2/pesan_peringatan.html",
+      },
+      {
+        ch: "BAB 7 | Langkah yang diambil dalam keadaan darurat",
+        name: "Bila Anda mengalami ban kempis (kendaraan dengan peralatan perbaikan ban kempis darurat)",
+        url: "ch7/ch7-2/ban_kempis.html",
+      },
+      {
+        ch: "BAB 7 | Langkah yang diambil dalam keadaan darurat",
+        name: "Bila mesin tidak menyala",
+        url: "ch7/ch7-2/mesin_mati.html",
+      },
+      {
+        ch: "BAB 7 | Langkah yang diambil dalam keadaan darurat",
+        name: "Bila Anda kehilangan kunci",
+        url: "ch7/ch7-2/kunci_hilang.html",
+      },
+      {
+        ch: "BAB 7 | Langkah yang diambil dalam keadaan darurat",
+        name: "Bila kunci elektronik tidak dapat bekerja dengan benar",
+        url: "ch7/ch7-2/kunci_rusak.html",
+      },
+      {
+        ch: "BAB 7 | Langkah yang diambil dalam keadaan darurat",
+        name: "Bila baterai kendaraan lemah",
+        url: "ch7/ch7-2/baterai_lemah.html",
+      },
+      {
+        ch: "BAB 7 | Langkah yang diambil dalam keadaan darurat",
+        name: "Bila kendaraan Anda panas berlebihan",
+        url: "ch7/ch7-2/overheat.html",
+      },
+      {
+        ch: "BAB 7 | Langkah yang diambil dalam keadaan darurat",
+        name: "Bila kendaraan terjebak",
+        url: "ch7/ch7-2/terjebak.html",
+      },
+      {
+        ch: "BAB 8 | Spesifikasi",
+        name: "Data perawatan (bahan bakar, level oli, dll.)",
+        url: "ch8/ch8-1/data_rawat.html",
+      },
+      {
+        ch: "BAB 8 | Spesifikasi",
+        name: "Informasi bahan bakar",
+        url: "ch8/ch8-1/info_bbm.html",
+      },
+      {
+        ch: "BAB 8 | Kustomisasi",
+        name: "Fitur yang dapat dikustomisasi",
+        url: "ch8/ch8-2/fitur_custom.html",
+      },
+      {
+        ch: "BAB 8 | Inisialisasi",
+        name: "Item untuk diinisialisasi",
+        url: "ch8/ch8-3/item_inisialisasi.html",
+      },
+      {
+        ch: "BAB 8 | Informasi perangkat lunak bebas/sumber terbuka",
+        name: "Informasi perangkat lunak bebas/sumber terbuka",
+        url: "ch8/ch8-4/info_software.html",
+      },
+      {
+        ch: "Troubleshooting",
+        name: "Apa yang dilakukan bila...",
+        url: "troubleshooting/contents/troubleshooting.html",
+      },
+      {
+        ch: "Troubleshooting",
+        name: "Ketika telah terjadi masalah",
+        url: "troubleshooting/contents/ketika_telah_terjadi_masalah.html",
+      },
+    ];
+    var listModulesArea = document.getElementById("list-modules-area");
+
+    for (lm of listmodules) {
+      if (
+        lm.url.startsWith("pendahuluan") &&
+        lm.url != "pendahuluan/contents/informasi_untuk_anda.html" &&
+        lm.url != "pendahuluan/contents/membaca_pedoman_pemilik.html"
+      ) {
+        listModulesArea.innerHTML +=
+          '<a href="' +
+          lm.url +
+          '"><li class="list-modules" >' +
+          lm.name +
+          "<br><p>" +
+          lm.ch +
+          "</p></li></a>";
+      } else {
+        listModulesArea.innerHTML +=
+          "<a onclick=\"loadHtml('" +
+          lm.url +
+          '\')"><li class="list-modules" >' +
+          lm.name +
+          "<br><p>" +
+          lm.ch +
+          "</p></li></a>";
+      }
+    }
+  </script>
+</html>

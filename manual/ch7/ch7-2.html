@@ -1,0 +1,99 @@
+<html>
+  <head>
+    <title>GR Corolla 2026</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+
+  <body>
+    <div class="container main-background">
+      <div class="row main-row">
+        <div class="col-12 title-body">
+          <a href="javascript:goBackLink()">
+            <i class="arrow left back-button"></i>
+          </a>
+          <div class="title-text">
+            Langkah yang diambil dalam keadaan darurat
+          </div>
+        </div>
+        <div class="col-12 container-page-wrapper">
+          <div class="row d-flex content-page-wrapper">
+            <div class="col-12 page-wrapper">
+              <ul class="list-group" id="list-modules-area"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="wrapperModule" class="wrapModule"></div>
+  </body>
+  <script src="../assets/js/jquery.min.js"></script>
+  <script src="../assets/js/popper.min.js"></script>
+  <script src="../assets/js/bootstrap.min.js"></script>
+  <script src="../assets/js/page.js"></script>
+  <script>
+    var listModules = [
+      {
+        name: "Jika kendaraan Anda perlu diderek",
+        url: "derek.html",
+      },
+      {
+        name: "Bila Anda merasa ada sesuatu yang salah",
+        url: "salah_gejala.html",
+      },
+      {
+        name: "Sistem penghenti pompa bahan bakar",
+        url: "pompa_bbm.html",
+      },
+      {
+        name: "Bila lampu peringatan menyala atau buzzer peringatan berbunyi",
+        url: "lampu_buzzer.html",
+      },
+      {
+        name: "Bila pesan peringatan ditampilkan",
+        url: "pesan_peringatan.html",
+      },
+      {
+        name: "Bila Anda mengalami ban kempis (kendaraan dengan peralatan perbaikan ban kempis darurat)",
+        url: "ban_kempis.html",
+      },
+      {
+        name: "Bila mesin tidak menyala",
+        url: "mesin_mati.html",
+      },
+      {
+        name: "Bila Anda kehilangan kunci",
+        url: "kunci_hilang.html",
+      },
+      {
+        name: "Bila kunci elektronik tidak dapat bekerja dengan benar",
+        url: "kunci_rusak.html",
+      },
+      {
+        name: "Bila baterai kendaraan lemah",
+        url: "baterai_lemah.html",
+      },
+      {
+        name: "Bila kendaraan Anda panas berlebihan",
+        url: "overheat.html",
+      },
+      {
+        name: "Bila kendaraan terjebak",
+        url: "terjebak.html",
+      },
+    ];
+
+    var listModulesArea = document.getElementById("list-modules-area");
+    for (lm of listModules) {
+      listModulesArea.innerHTML +=
+        "<a onclick=\"loadHtml('ch7-2/" +
+        lm.url +
+        '\')"><li class="list-modules" >' +
+        lm.name +
+        "</li></a>";
+    }
+  </script>
+</html>
